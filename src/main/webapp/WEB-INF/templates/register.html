@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký tài khoản</title>
+</head>
+<body>
+
+  <h2>Tạo tài khoản mới</h2>
+
+  <p th:if="${successMsg}" th:text="${successMsg}" style="color: limegreen"></p>
+  <form th:action="@{/register}" th:object="${registerDto}" method="post">
+    <div th:if="${#fields.hasGlobalErrors()}">
+      <div th:each="error: ${#fields.globalErrors()}" th:text="${error}" style="color: red"></div>
+    </div>
+
+    <div>
+      <label for="userName">Tên đăng nhập</label>
+      <input id="userName" type="text" class="form-control" th:field="*{userName}"/>
+      <span th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}" style="color: red"></span>
+    </div>
+
+    <div>
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" class="form-control" th:field="*{password}"/>
+      <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color: red"></span>
+    </div>
+
+    <div>
+      <label for="confirmPassword">Xác nhận mật khẩu</label>
+      <input id="confirmPassword" type="password" class="form-control" th:field="*{confirmPassword}"/>
+      <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color: red"></span>
+    </div>
+
+    <button type="submit">Đăng ký</button>
+  </form>
+
+</body>
+</html>
